@@ -79,7 +79,7 @@ export default function RegisterForms() {
   };
 
   return (
-    <div className="flex justify-center items-start min-h-screen bg-gray-100 p-10 gap-10">
+    <div className="flex justify-center items-start min-h-screen min-w-[1700px] bg-gray-100 p-10 gap-10">
       {/* Admin Register Form */}
       <form
         onSubmit={handleAdminSubmit}

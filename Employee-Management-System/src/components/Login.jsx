@@ -38,6 +38,7 @@ export default function Login() {
           alert("Invalid admin credentials!");
         }
       } else {
+        // ✅ Employee login
         res = await axios.get("http://localhost:3000/employees");
         user = res.data.find(
           (u) => u.email === form.email && u.password === form.password
@@ -47,6 +48,10 @@ export default function Login() {
           localStorage.setItem("loggedInEmployee", "true");
           localStorage.setItem("loggedInEmployeeData", JSON.stringify(user));
           localStorage.setItem("firstname", user.firstname);
+
+          // ✅ Save employee ID for profile creation/fetch
+          localStorage.setItem("loggedInEmployeeId", user.id);
+
           navigate("/employee/dashboard");
         } else {
           alert("Invalid employee credentials!");
@@ -115,5 +120,3 @@ export default function Login() {
     </div>
   );
 }
-
-

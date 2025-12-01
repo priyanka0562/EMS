@@ -11,7 +11,8 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import Register from "./components/Register";
 import Salary from "./components/Salary";
 import EditEmployee from "./components/EditEmployee";
-import EmployeeDashboard from "./components/EmployeeDashboard";
+import EmployeeDashboard from "./components/EmployeeDashboard"; 
+import EmployeeProfile from "./components/EmployeeProfile";
 
 // Toastify
 import { ToastContainer } from "react-toastify";
@@ -32,14 +33,15 @@ function App() {
           element={<ProtectedRoute Component={Dashboard} />}
           
         />
-       <Route 
-       path="/employee-dashboard"
-        element={<ProtectedRoute Component={EmployeeDashboard}/>}
-        />
+      <Route
+       path="/employee/dashboard" 
+      element={<EmployeeDashboard />} />
+      <Route path="/employee/profile" element={<EmployeeProfile />} />
         <Route
           path="/employees"
           element={<ProtectedRoute Component={ManageEmployees} />}
         />
+
         <Route
           path="/departments"
           element={<ProtectedRoute Component={Departments} />}

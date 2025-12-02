@@ -1,50 +1,125 @@
 {
   "users": [
     {
-      "id": 1,
+      "id": "1",
       "firstname": "Admin",
       "lastname": "User",
       "email": "admin@gmail.com",
       "password": "admin123",
       "role": "admin"
+    },
+    {
+      "id": "6f192f88-0b8b-4411-b6b7-bfcdf88eb698",
+      "firstname": "Priya",
+      "lastname": "Naidu",
+      "email": "priya@gmail.com",
+      "password": "priya",
+      "role": "admin"
+    },
+    {
+      "id": "e3d7cf53-666d-479d-93f2-d63d7996909a",
+      "firstname": "Mirza",
+      "lastname": "chotu",
+      "email": "mirza@gmail.com",
+      "password": "chotu",
+      "role": "admin"
+    }
+  ],
+  "departments": [
+    {
+      "id": "d1",
+      "name": "Human Resources",
+      "head": "Deepthi Sri"
+    },
+    {
+      "id": "d2",
+      "name": "Engineering",
+      "head": "sravanthi Neelam"
+    },
+    {
+      "id": "d3",
+      "name": "Finance",
+      "head": ""
+    },
+    {
+      "id": "1764663564810",
+      "name": "IT",
+      "head": "Harathi Gaddam"
     }
   ],
   "employees": [
     {
-      "id": 1,
-      "firstname": "Employee",
-      "lastname": "One",
-      "email": "emp1@gmail.com",
-      "password": "emp123",
-      "gender": "Female",
-      "age": 25,
-      "phone": "9876543210",
-      "address": "Hyderabad",
-      "nationality": "Indian",
-      "profilePic": ""
-    },
-    {
-      "firstname": "Soumya",
-      "lastname": "sri",
-      "email": "soumya@gmail.com",
-      "phone": "974365542",
+      "id": "1764670469504",
+      "firstname": "Deepthi",
+      "lastname": "Sri",
+      "email": "deepu@gmail.com",
+      "password": "deepu",
+      "department": "Human Resources",
+      "salary": 0,
+      "attendanceRecords": [],
+      "phone": "76543437656",
+      "nationality": "Russian",
+      "address": "jkhegfyegiuewjd",
       "gender": "Female",
       "age": "22",
-      "address": "hdyegdy",
-      "nationality": "Indian",
-      "id": "28f2"
+      "salaryDetails": {
+        "basicSalary": 38000,
+        "incentives": 2000,
+        "bonus": 1000,
+        "deductions": 500,
+        "netSalary": 40500
+      },
+      "basic": "80000",
+      "hra": "7722",
+      "incentives": "2000",
+      "bonus": "500",
+      "deductions": "1500",
+      "netSalary": 88722
     },
     {
-      "firstname": "priyanka",
-      "lastname": "sri",
-      "email": "sri@gmail.com",
-      "phone": "34567889",
-      "gender": "Female",
-      "age": "20",
-      "address": "haiiiiii",
+      "id": "1764671381814",
+      "firstname": "sravanthi",
+      "lastname": "Neelam",
+      "email": "sravs@gmail.com",
+      "password": "sravs123",
+      "department": "Engineering",
+      "salary": 0,
+      "attendanceRecords": [],
+      "basic": "50000",
+      "hra": "378",
+      "incentives": "2000",
+      "bonus": "300",
+      "deductions": "1500",
+      "netSalary": 51178,
+      "phone": "989347282",
+      "address": "vijayawada",
       "nationality": "Indian",
-      "profilePic": null,
-      "id": "90e2"
+      "gender": "Female"
+    },
+    {
+      "id": "ddee39d5-43d1-4ebe-b106-08536fa69cc3",
+      "firstname": "Harathi",
+      "lastname": "G",
+      "email": "harathi@gmail.com",
+      "phone": "567586546786",
+      "gender": "Female",
+      "age": "21",
+      "address": "Ongole",
+      "nationality": "Indian",
+      "department": "IT",
+      "salaryDetails": {
+        "basicSalary": 42000,
+        "incentives": 2000,
+        "bonus": 1000,
+        "deductions": 500,
+        "netSalary": 44500
+      },
+      "basic": "80000",
+      "hra": "399",
+      "incentives": "2000",
+      "bonus": "500",
+      "deductions": "1500",
+      "netSalary": 81399
     }
   ]
 }

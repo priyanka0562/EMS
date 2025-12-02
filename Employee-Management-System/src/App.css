@@ -1,42 +1,61 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+/* FULL PAGE CLEAN LAYOUT */
+.page-container {
+  width: 100%;
+  min-height: 100vh;
+  background: #e8fff2;
+  padding: 40px;
+  display: flex;
+  justify-content: center;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+.page-content {
+  width: 100%;
+  max-width: 1100px;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* CENTERED CARD TABLE */
+.card-center {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.08);
+  margin-top: 20px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+.table-full {
+  width: 100%;
+  border-collapse: collapse;
 }
 
-.card {
-  padding: 2em;
+.table-full th {
+  background: #f4f6f9;
+  padding: 12px;
+  text-align: left;
+  font-weight: 600;
 }
 
-.read-the-docs {
-  color: #888;
+.table-full td {
+  padding: 12px;
+  border-bottom: 1px solid #ececec;
+}
+
+/* FORM LAYOUT */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.form-card {
+  padding: 30px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
+  max-width: 600px;
+}
+
+.form-title {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 20px;
 }

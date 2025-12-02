@@ -5,11 +5,11 @@ import { useNavigate, Link, useLocation } from "react-router-dom";
 
 export default function Login() {
   const [form, setForm] = useState({ email: "", password: "" });
-  const [userType, setUserType] = useState("admin"); // default admin
+  const [userType, setUserType] = useState("admin");
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Detect login type based on URL
+  // FIXED: Prevent infinite render loop
   useEffect(() => {
     if (location.pathname === "/employee-login") {
       setUserType("employee");
@@ -20,6 +20,7 @@ export default function Login() {
 
   const handleLogin = async (e) => {
     e.preventDefault();
+
     try {
       let res, user;
 
@@ -31,14 +32,11 @@ export default function Login() {
 
         if (user) {
           localStorage.setItem("loggedInAdmin", "true");
-          localStorage.setItem("loggedInAdminData", JSON.stringify(user));
-          localStorage.setItem("firstname", user.firstname);
           navigate("/dashboard");
         } else {
           alert("Invalid admin credentials!");
         }
       } else {
-        // ✅ Employee login
         res = await axios.get("http://localhost:3000/employees");
         user = res.data.find(
           (u) => u.email === form.email && u.password === form.password
@@ -46,12 +44,7 @@ export default function Login() {
 
         if (user) {
           localStorage.setItem("loggedInEmployee", "true");
-          localStorage.setItem("loggedInEmployeeData", JSON.stringify(user));
-          localStorage.setItem("firstname", user.firstname);
-
-          // ✅ Save employee ID for profile creation/fetch
           localStorage.setItem("loggedInEmployeeId", user.id);
-
           navigate("/employee/dashboard");
         } else {
           alert("Invalid employee credentials!");
@@ -64,7 +57,7 @@ export default function Login() {
   };
 
   return (
-    <div className="flex justify-center items-center min-h-screen bg-gray-100 min-w-[1700px]">
+    <div className="flex justify-center items-center min-h-screen bg-gray-100">
       <form
         onSubmit={handleLogin}
         className="bg-white p-8 rounded-lg shadow-lg w-full max-w-md"
@@ -85,6 +78,7 @@ export default function Login() {
           onChange={(e) => setForm({ ...form, email: e.target.value })}
           required
         />
+
         <input
           type="password"
           placeholder="Password"
@@ -105,15 +99,16 @@ export default function Login() {
           {userType === "admin" ? "Admin Login" : "Employee Login"}
         </button>
 
+        {/* Toggle link */}
         <p className="text-center mt-4">
-          Already have an account?{" "}
+          {userType === "admin" ? "Employee Login?" : "Admin Login?"}{" "}
           <Link
-            to={userType === "admin" ? "/login" : "/employee-login"}
+            to={userType === "admin" ? "/employee-login" : "/login"}
             className={`font-semibold ${
               userType === "admin" ? "text-teal-700" : "text-blue-700"
             }`}
           >
-            Login
+            Switch
           </Link>
         </p>
       </form>

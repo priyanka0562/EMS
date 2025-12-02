@@ -1,173 +1,147 @@
-import React, { useState, useEffect } from "react";
+// src/components/EmployeeProfile.jsx
+import React, { useEffect, useState } from "react";
 import axios from "axios";
 
+/*
+  Employee can update own profile (including photo).
+  Gender-based default avatar, department border colors applied.
+*/
 export default function EmployeeProfile() {
-  const [profile, setProfile] = useState(null); // null = not loaded yet
-  const [form, setForm] = useState({
-    firstname: "",
-    lastname: "",
-    email: "",
-    phone: "",
-    gender: "",
-    age: "",
-    address: "",
-    nationality: "",
-    profilePic: null,
-  });
-
-  const userId = localStorage.getItem("loggedInEmployeeId"); // ID saved on login
+  const loggedEmployeeId = localStorage.getItem("loggedInEmployeeId");
+  const [employee, setEmployee] = useState(null);
+  const [loadingUpload, setLoadingUpload] = useState(false);
 
   useEffect(() => {
-    if (!userId) return;
+    if (!loggedEmployeeId) return;
+    axios.get(`http://localhost:3000/employees/${loggedEmployeeId}`)
+      .then(res => setEmployee(res.data))
+      .catch(err => console.error(err));
+  }, [loggedEmployeeId]);
 
-    const fetchProfile = async () => {
-      try {
-        const res = await axios.get(`http://localhost:3000/employees/${userId}`);
-        const emp = res.data;
+  const apiKey = "YOUR_IMGBB_API_KEY"; // replace
 
-        // ✅ Show profile if main fields are already filled
-        const profileExists =
-          emp.firstname && emp.lastname && emp.email && emp.phone;
-
-        if (profileExists) {
-          setProfile(emp); // show profile details
-        } else {
-          // Show form only if profile is incomplete
-          setForm({
-            firstname: emp.firstname || "",
-            lastname: emp.lastname || "",
-            email: emp.email || "",
-            phone: emp.phone || "",
-            gender: emp.gender || "",
-            age: emp.age || "",
-            address: emp.address || "",
-            nationality: emp.nationality || "",
-            profilePic: emp.profilePic || null,
-          });
-        }
-      } catch (err) {
-        console.error(err);
-        alert("Failed to load profile");
-      }
-    };
-
-    fetchProfile();
-  }, [userId]);
-
-  const handleChange = (e) => {
-    const { name, value, files } = e.target;
-    setForm({ ...form, [name]: files ? files[0] : value });
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const uploadToImgBB = async (file) => {
+    if (!apiKey) { alert("imgBB API key not set"); return null; }
+    const fd = new FormData();
+    fd.append("image", file);
     try {
-      await axios.put(`http://localhost:3000/employees/${userId}`, form);
-      alert("Profile saved successfully!");
-      setProfile(form); // switch to display mode after save
+      setLoadingUpload(true);
+      const res = await axios.post(`https://api.imgbb.com/1/upload?key=${apiKey}`, fd);
+      setLoadingUpload(false);
+      return res.data.data.url;
     } catch (err) {
-      console.error(err);
-      alert("Failed to save profile");
+      setLoadingUpload(false);
+      console.error("Upload failed", err);
+      return null;
     }
   };
 
-  if (profile) {
-    return (
-      <div className="p-6 max-w-2xl mx-auto bg-white shadow-lg rounded-lg mt-6">
-        <h2 className="text-2xl font-bold mb-4 text-center">My Profile</h2>
-        <p><strong>First Name:</strong> {profile.firstname}</p>
-        <p><strong>Last Name:</strong> {profile.lastname}</p>
-        <p><strong>Email:</strong> {profile.email}</p>
-        <p><strong>Phone:</strong> {profile.phone}</p>
-        <p><strong>Gender:</strong> {profile.gender}</p>
-        <p><strong>Age:</strong> {profile.age}</p>
-        <p><strong>Address:</strong> {profile.address}</p>
-        <p><strong>Nationality:</strong> {profile.nationality}</p>
-      </div>
-    );
-  }
+  const handleImageUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const url = await uploadToImgBB(file);
+    if (!url) return alert("Upload failed");
+    // update db
+    const updated = { ...employee, profilePic: url, adminUpdatedPhoto: false }; // employee upload
+    try {
+      await axios.put(`http://localhost:3000/employees/${employee.id}`, updated);
+      setEmployee(updated);
+      alert("Profile photo updated.");
+    } catch (err) {
+      console.error("Failed save", err);
+      alert("Failed to save profile photo");
+    }
+  };
 
-  // Show form only if profile does not exist yet
+  const handleFieldSave = async (field, value) => {
+    const updated = { ...employee, [field]: value };
+    try {
+      await axios.put(`http://localhost:3000/employees/${employee.id}`, updated);
+      setEmployee(updated);
+    } catch (err) {
+      console.error("Failed save", err);
+      alert("Failed to save");
+    }
+  };
+
+  if (!employee) return <div className="p-8">Loading...</div>;
+
+  // gender-based default avatars
+  const genderAvatars = {
+    Male: "https://i.pravatar.cc/150?img=12",
+    Female: "https://i.pravatar.cc/150?img=47",
+    Other: "https://i.pravatar.cc/150?img=30"
+  };
+
+  const deptColors = {
+    Engineering: "ring-blue-500",
+    IT: "ring-gray-500",
+    Finance: "ring-green-500",
+    "Human Resources": "ring-purple-500",
+    Sales: "ring-orange-500",
+    Marketing: "ring-pink-500",
+    Other: "ring-gray-300"
+  };
+
+  const avatarSrc = employee.profilePic || genderAvatars[employee.gender] || genderAvatars.Other;
+  const ringClass = deptColors[employee.department] || deptColors.Other;
+
   return (
-    <div className="p-6 max-w-2xl mx-auto bg-white shadow-lg rounded-lg mt-6">
-      <h2 className="text-2xl font-bold mb-4 text-center">Create Your Profile</h2>
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <input
-          type="text"
-          name="firstname"
-          placeholder="First Name"
-          value={form.firstname}
-          onChange={handleChange}
-          className="w-full p-2 border rounded"
-          required
-        />
-        <input
-          type="text"
-          name="lastname"
-          placeholder="Last Name"
-          value={form.lastname}
-          onChange={handleChange}
-          className="w-full p-2 border rounded"
-          required
-        />
-        <input
-          type="email"
-          name="email"
-          placeholder="Email"
-          value={form.email}
-          onChange={handleChange}
-          className="w-full p-2 border rounded"
-          required
-        />
-        <input
-          type="text"
-          name="phone"
-          placeholder="Phone"
-          value={form.phone}
-          onChange={handleChange}
-          className="w-full p-2 border rounded"
-        />
-        <select
-          name="gender"
-          value={form.gender}
-          onChange={handleChange}
-          className="w-full p-2 border rounded"
-        >
-          <option value="">Select Gender</option>
-          <option value="Male">Male</option>
-          <option value="Female">Female</option>
-          <option value="Other">Other</option>
-        </select>
-        <input
-          type="number"
-          name="age"
-          placeholder="Age"
-          value={form.age}
-          onChange={handleChange}
-          className="w-full p-2 border rounded"
-        />
-        <textarea
-          name="address"
-          placeholder="Address"
-          value={form.address}
-          onChange={handleChange}
-          className="w-full p-2 border rounded"
-        />
-        <input
-          type="text"
-          name="nationality"
-          placeholder="Nationality"
-          value={form.nationality}
-          onChange={handleChange}
-          className="w-full p-2 border rounded"
-        />
-        <button
-          type="submit"
-          className="w-full bg-blue-600 text-white p-2 rounded hover:bg-blue-700"
-        >
-          Save Profile
-        </button>
-      </form>
+    <div className="p-8 bg-gray-50 min-h-screen">
+      <div className="max-w-3xl mx-auto bg-white p-6 rounded shadow">
+        <div className="flex flex-col items-center">
+          <div className={`rounded-full p-1 ${ringClass}`}>
+            <img src={avatarSrc} alt="avatar" className="w-28 h-28 rounded-full object-cover" />
+          </div>
+
+          <h2 className="text-2xl font-bold mt-4">{employee.firstname} {employee.lastname}</h2>
+          <p className="text-gray-500">{employee.department}</p>
+
+          <div className="mt-4">
+            <label className="block mb-1 font-medium">Change Profile Photo</label>
+            <input type="file" accept="image/*" onChange={handleImageUpload} className="border p-2" />
+            {loadingUpload && <p className="text-sm text-gray-500">Uploading...</p>}
+          </div>
+        </div>
+
+        <hr className="my-6" />
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <p className="font-semibold">Email</p>
+            <p>{employee.email}</p>
+          </div>
+
+          <div>
+            <p className="font-semibold">Phone</p>
+            <input defaultValue={employee.phone} className="border p-2 w-full" onBlur={(e)=>handleFieldSave("phone", e.target.value)} />
+            <p className="text-sm text-gray-400">Edit phone and click outside to save</p>
+          </div>
+
+          <div>
+            <p className="font-semibold">Address</p>
+            <textarea defaultValue={employee.address} className="border p-2 w-full" onBlur={(e)=>handleFieldSave("address", e.target.value)} />
+            <p className="text-sm text-gray-400">Edit address and click outside to save</p>
+          </div>
+
+          <div>
+            <p className="font-semibold">Nationality</p>
+            <input defaultValue={employee.nationality} className="border p-2 w-full" onBlur={(e)=>handleFieldSave("nationality", e.target.value)} />
+          </div>
+
+          <div>
+            <p className="font-semibold">Gender</p>
+            <select defaultValue={employee.gender} className="border p-2 w-full" onBlur={(e)=>handleFieldSave("gender", e.target.value)}>
+              <option>Male</option><option>Female</option><option>Other</option>
+            </select>
+          </div>
+
+          <div>
+            <p className="font-semibold">Age</p>
+            <input defaultValue={employee.age} className="border p-2 w-full" onBlur={(e)=>handleFieldSave("age", e.target.value)} />
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

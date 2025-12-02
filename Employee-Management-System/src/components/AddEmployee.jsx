@@ -1,172 +1,221 @@
+// src/components/AddEmployee.jsx
 import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-import Sidebar from "./Sidebar";
-import { toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
 
-const API_URL = "http://localhost:3000/employees";
+// Salary Mapping
+const salaryByDept = {
+  Engineering: 45000,
+  IT: 42000,
+  Finance: 40000,
+  "Human Resources": 38000,
+  Sales: 36000,
+  Marketing: 37000,
+  Other: 30000
+};
+
+// Auto Salary Structure
+const generateSalary = (dept) => {
+  const basic = salaryByDept[dept] || salaryByDept.Other;
+
+  return {
+    basicSalary: basic,
+    incentives: 2000,
+    bonus: 1000,
+    deductions: 500,
+    netSalary: basic + 2000 + 1000 - 500
+  };
+};
 
 export default function AddEmployee() {
   const navigate = useNavigate();
 
   const [form, setForm] = useState({
-    name: "",
-    employeeId: "",
-    dob: "",
-    department: "",
+    firstname: "",
+    lastname: "",
+    email: "",
+    phone: "",
     gender: "",
-    maritalStatus: "",
-    salary: "",          // <-- ADDED
-    image: "",
+    age: "",
+    address: "",
+    nationality: "",
+    department: "",
+    salaryDetails: null
   });
 
-  const [previewImage, setPreviewImage] = useState(null);
+  const handleChange = (e) => {
+    const { name, value } = e.target;
 
-  const handleImage = (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onloadend = () => {
-      setForm((f) => ({ ...f, image: reader.result }));
-      setPreviewImage(reader.result);
-    };
-    reader.readAsDataURL(file);
+    setForm((prev) => ({
+      ...prev,
+      [name]: value
+    }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const finalData = {
+    if (!form.department) {
+      alert("Please select a department to assign salary automatically");
+      return;
+    }
+
+    const salaryDetails = generateSalary(form.department);
+
+    const newEmployee = {
       ...form,
       id: crypto.randomUUID(),
-      employeeId:
-        form.employeeId || `EMP${Math.floor(1000 + Math.random() * 9000)}`,
-      salary: Number(form.salary),     // <-- ADDED
+      salaryDetails
     };
 
     try {
-      await axios.post(API_URL, finalData);
-
-      toast.success("New Employee Added Successfully!");
-
-      setTimeout(() => navigate("/employees"), 1500);
+      await axios.post("http://localhost:3000/employees", newEmployee);
+      alert("Employee added successfully!");
+      navigate("/employees");
     } catch (err) {
-      console.error("Add employee error:", err);
-      toast.error("Failed to add employee.");
+      console.error(err);
+      alert("Failed to add employee");
     }
   };
 
   return (
-    <div className="flex min-h-screen min-w-[1700px]">
-      <Sidebar />
+    <div className="p-10 bg-gray-100 min-h-screen flex justify-center">
+      <div className="bg-white p-10 rounded-xl shadow-xl w-[60%]">
+        
+        <h2 className="text-3xl font-bold mb-8 text-gray-800">Add New Employee</h2>
 
-      <main className="flex-1 p-10 bg-gray-100">
-        <h1 className="text-3xl font-bold mb-6">Add New Employee👤</h1><br />
+        {/* FORM */}
+        <form onSubmit={handleSubmit} className="grid grid-cols-2 gap-6">
 
-        <form
-          onSubmit={handleSubmit}
-          className="bg-white p-8 rounded-xl shadow w-full max-w-3xl"
-        >
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-
+          {/* FIRST NAME */}
+          <div>
+            <label className="font-semibold text-gray-700">First Name</label>
             <input
               type="text"
-              placeholder="Full Name"
-              className="border p-3 rounded"
-              value={form.name}
-              onChange={(e) => setForm({ ...form, name: e.target.value })}
+              name="firstname"
+              onChange={handleChange}
+              className="w-full mt-1 p-2 border rounded-lg"
               required
             />
+          </div>
 
+          {/* LAST NAME */}
+          <div>
+            <label className="font-semibold text-gray-700">Last Name</label>
             <input
               type="text"
-              placeholder="Employee ID (optional)"
-              className="border p-3 rounded"
-              value={form.employeeId}
-              onChange={(e) => setForm({ ...form, employeeId: e.target.value })}
-            />
-
-            <input
-              type="date"
-              className="border p-3 rounded"
-              value={form.dob}
-              onChange={(e) => setForm({ ...form, dob: e.target.value })}
+              name="lastname"
+              onChange={handleChange}
+              className="w-full mt-1 p-2 border rounded-lg"
               required
             />
+          </div>
 
+          {/* EMAIL */}
+          <div>
+            <label className="font-semibold text-gray-700">Email</label>
+            <input
+              type="email"
+              name="email"
+              onChange={handleChange}
+              className="w-full mt-1 p-2 border rounded-lg"
+              required
+            />
+          </div>
+
+          {/* PHONE */}
+          <div>
+            <label className="font-semibold text-gray-700">Phone</label>
             <input
               type="text"
-              placeholder="Department"
-              className="border p-3 rounded"
-              value={form.department}
-              onChange={(e) => setForm({ ...form, department: e.target.value })}
+              name="phone"
+              onChange={handleChange}
+              className="w-full mt-1 p-2 border rounded-lg"
               required
             />
+          </div>
 
+          {/* GENDER */}
+          <div>
+            <label className="font-semibold text-gray-700">Gender</label>
             <select
-              className="border p-3 rounded"
-              value={form.gender}
-              onChange={(e) => setForm({ ...form, gender: e.target.value })}
+              name="gender"
+              onChange={handleChange}
+              className="w-full mt-1 p-2 border rounded-lg"
               required
             >
               <option value="">Select Gender</option>
-              <option value="Male">Male</option>
-              <option value="Female">Female</option>
-              <option value="Other">Other</option>
+              <option>Male</option>
+              <option>Female</option>
             </select>
-
-            <select
-              className="border p-3 rounded"
-              value={form.maritalStatus}
-              onChange={(e) =>
-                setForm({ ...form, maritalStatus: e.target.value })
-              }
-              required
-            >
-              <option value="">Marital Status</option>
-              <option value="Single">Single</option>
-              <option value="Married">Married</option>
-              <option value="Divorced">Divorced</option>
-            </select>
-
-            {/* --- SALARY FIELD ADDED --- */}
-            <input
-              type="number"
-              placeholder="Salary"
-              className="border p-3 rounded"
-              value={form.salary}
-              onChange={(e) => setForm({ ...form, salary: e.target.value })}
-              required
-            />
-
-            <div className="col-span-2">
-              <input
-                type="file"
-                accept="image/*"
-                onChange={handleImage}
-                className="border p-2 rounded w-full"
-              />
-            </div>
-
-            {previewImage && (
-              <div className="col-span-2">
-                <img
-                  src={previewImage}
-                  alt="preview"
-                  className="w-32 h-32 rounded-full border shadow"
-                />
-              </div>
-            )}
           </div>
 
-          <div className="mt-6">
-            <button className="bg-teal-600 text-white px-6 py-2 rounded">
+          {/* AGE */}
+          <div>
+            <label className="font-semibold text-gray-700">Age</label>
+            <input
+              type="number"
+              name="age"
+              onChange={handleChange}
+              className="w-full mt-1 p-2 border rounded-lg"
+              required
+            />
+          </div>
+
+          {/* ADDRESS */}
+          <div className="col-span-2">
+            <label className="font-semibold text-gray-700">Address</label>
+            <input
+              type="text"
+              name="address"
+              onChange={handleChange}
+              className="w-full mt-1 p-2 border rounded-lg"
+              required
+            />
+          </div>
+
+          {/* NATIONALITY */}
+          <div>
+            <label className="font-semibold text-gray-700">Nationality</label>
+            <input
+              type="text"
+              name="nationality"
+              onChange={handleChange}
+              className="w-full mt-1 p-2 border rounded-lg"
+              required
+            />
+          </div>
+
+          {/* DEPARTMENT */}
+          <div>
+            <label className="font-semibold text-gray-700">Department</label>
+            <select
+              name="department"
+              onChange={handleChange}
+              className="w-full mt-1 p-2 border rounded-lg"
+              required
+            >
+              <option value="">Select Department</option>
+              <option>Engineering</option>
+              <option>IT</option>
+              <option>Finance</option>
+              <option>Human Resources</option>
+              <option>Sales</option>
+              <option>Marketing</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          {/* SUBMIT BUTTON */}
+          <div className="col-span-2 flex justify-center mt-6">
+            <button className="bg-blue-700 text-white px-6 py-2 rounded-lg hover:bg-blue-800">
               Add Employee
             </button>
           </div>
+
         </form>
-      </main>
+
+      </div>
     </div>
   );
 }

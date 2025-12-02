@@ -1,52 +1,87 @@
+// src/components/Departments.jsx
 import React, { useEffect, useState } from "react";
-import Sidebar from "./Sidebar";
 import axios from "axios";
 
-const EMP_API = "http://localhost:3000/employees";
-
 export default function Departments() {
-  const [departments, setDepartments] = useState({});
+  const [departments, setDepartments] = useState([]);
+  const [newDept, setNewDept] = useState("");
+  const [editDept, setEditDept] = useState(null);
+  const isAdmin = localStorage.getItem("loggedInAdmin") === "true";
+
+  const fetchDepartments = async () => {
+    try {
+      const res = await axios.get("http://localhost:3000/departments");
+      setDepartments(res.data || []);
+    } catch (err) {
+      console.error(err);
+    }
+  };
 
   useEffect(() => {
-    // Fetch all employees
-    axios.get(EMP_API).then((res) => {
-      const allEmployees = res.data;
-
-      // Count employees per department
-      const deptCount = allEmployees.reduce((acc, emp) => {
-        if (emp.department) {
-          acc[emp.department] = (acc[emp.department] || 0) + 1;
-        }
-        return acc;
-      }, {});
-
-      setDepartments(deptCount);
-    });
+    fetchDepartments();
   }, []);
 
+  const addDepartment = async () => {
+    if (!newDept.trim()) return alert("Enter department name");
+    try {
+      await axios.post("http://localhost:3000/departments", { id: Date.now().toString(), name: newDept, head: "" });
+      setNewDept("");
+      fetchDepartments();
+    } catch (err) { console.error(err); }
+  };
+
+  const updateDepartment = async (id) => {
+    if (!editDept.name.trim()) return alert("Name required");
+    try {
+      await axios.put(`http://localhost:3000/departments/${id}`, editDept);
+      setEditDept(null);
+      fetchDepartments();
+    } catch (err) { console.error(err); }
+  };
+
+  const deleteDepartment = async (id) => {
+    if (!window.confirm("Delete?")) return;
+    try {
+      await axios.delete(`http://localhost:3000/departments/${id}`);
+      fetchDepartments();
+    } catch (err) { console.error(err); }
+  };
+
   return (
-    <div className="flex min-h-screen min-w-[1700px]">
-      <Sidebar />
+    <div className="p-8 bg-[#f8fafc] min-h-screen">
+      <h1 className="text-3xl font-bold mb-6">Departments</h1>
 
-      <main className=" bg-green-50 flex-1 p-10 bg-gray-100">
-        <h1 className=" text-3xl font-bold mb-6">Departments Overview 🔍</h1> <br />
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 cursor-pointer ">
-          {Object.keys(departments).length === 0 && (
-            <p>No departments found.</p>
+      {isAdmin && (
+        <div className="mb-6 flex gap-3">
+          <input value={editDept ? editDept.name : newDept} onChange={(e)=> editDept ? setEditDept({...editDept, name: e.target.value}) : setNewDept(e.target.value)} className="border p-2 rounded w-80" placeholder="Department name" />
+          {editDept ? (
+            <>
+              <button onClick={()=> updateDepartment(editDept.id)} className="bg-blue-600 text-white px-4 py-2 rounded">Update</button>
+              <button onClick={()=> setEditDept(null)} className="bg-gray-600 text-white px-4 py-2 rounded">Cancel</button>
+            </>
+          ) : (
+            <button onClick={addDepartment} className="bg-green-600 text-white px-4 py-2 rounded">Add</button>
           )}
-          {Object.entries(departments).map(([dept, count]) => (
-  <div
-    key={dept}
-    className="bg-white p-6 rounded-lg shadow text-center 
-               transform transition duration-300 hover:scale-105 hover:bg-teal-100 cursor-pointer"
-  >
-    <h2 className="text-xl font-bold mb-2">{dept}</h2>
-    <p className="text-gray-700">Employees: {count}</p>
-  </div>
-))}
-
         </div>
-      </main>
+      )}
+
+      <ul className="space-y-4">
+        {departments.map(d => (
+          <li key={d.id} className="bg-white p-4 rounded shadow flex justify-between items-center border hover:bg-teal-50">
+            <div onClick={() => window.location.href = `/departments/${d.id}`} className="cursor-pointer">
+              <h3 className="text-lg font-medium">{d.name}</h3>
+              <small className="text-gray-500">Head: {d.head || "Not assigned"}</small>
+            </div>
+
+            {isAdmin && (
+              <div className="flex gap-2">
+                <button onClick={(e)=>{ e.stopPropagation(); setEditDept(d); }} className="bg-yellow-500 text-white px-3 py-1 rounded">Edit</button>
+                <button onClick={(e)=>{ e.stopPropagation(); deleteDepartment(d.id); }} className="bg-red-600 text-white px-3 py-1 rounded">Delete</button>
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

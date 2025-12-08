@@ -1,0 +1,38 @@
+package com.ems.service;
+
+import com.ems.entity.Department;
+import com.ems.repo.DepartmentRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class DepartmentService {
+
+    private final DepartmentRepository deptRepo;
+
+    public DepartmentService(DepartmentRepository deptRepo) {
+        this.deptRepo = deptRepo;
+    }
+
+    public List<Department> getAll() {
+        return deptRepo.findAll();
+    }
+
+    public Department get(String id) {
+        return deptRepo.findById(id).orElse(null);
+    }
+
+    public Department create(Department d) {
+        return deptRepo.save(d);
+    }
+
+    public Department update(String id, Department d) {
+        d.setId(id);
+        return deptRepo.save(d);
+    }
+
+    public void delete(String id) {
+        deptRepo.deleteById(id);
+    }
+}

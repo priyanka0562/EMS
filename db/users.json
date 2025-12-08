@@ -28,7 +28,7 @@
   "departments": [
     {
       "id": "d1",
-      "name": "Human Resources",
+      "name": "Call Center",
       "head": "Deepthi Sri"
     },
     {
@@ -45,6 +45,26 @@
       "id": "1764663564810",
       "name": "IT",
       "head": "Harathi Gaddam"
+    },
+    {
+      "id": "1764688458031",
+      "name": "Sales",
+      "head": ""
+    },
+    {
+      "id": "1764764576268",
+      "name": "Human Resources",
+      "head": ""
+    },
+    {
+      "id": "1764764703680",
+      "name": "Data Annatator",
+      "head": "Soumya Ch"
+    },
+    {
+      "id": "1764764811509",
+      "name": "Data Analyst",
+      "head": ""
     }
   ],
   "employees": [
@@ -61,20 +81,101 @@
       "nationality": "Russian",
       "address": "jkhegfyegiuewjd",
       "gender": "Female",
-      "age": "22",
+      "age": "21",
       "salaryDetails": {
         "basicSalary": 38000,
         "incentives": 2000,
         "bonus": 1000,
         "deductions": 500,
-        "netSalary": 40500
+        "netSalary": 2500,
+        "updatedAt": "Wednesday 3 December, 2025 at 7:37:12 pm"
       },
       "basic": "80000",
       "hra": "7722",
       "incentives": "2000",
       "bonus": "500",
       "deductions": "1500",
-      "netSalary": 88722
+      "netSalary": 2500,
+      "salaryHistory": [
+        {
+          "date": "12/2/2025",
+          "time": "11:19:20 PM",
+          "month": "December",
+          "amount": null
+        },
+        {
+          "date": "12/3/2025",
+          "time": "12:09:00 AM",
+          "month": "December",
+          "amount": 30620
+        },
+        {
+          "date": "12/3/2025",
+          "time": "5:12:13 PM",
+          "month": "December",
+          "amount": 30620
+        },
+        {
+          "date": "12/3/2025",
+          "time": "5:16:51 PM",
+          "month": "December",
+          "amount": 30620
+        },
+        {
+          "date": "12/3/2025",
+          "time": "5:16:58 PM",
+          "month": "December",
+          "amount": 30620
+        },
+        {
+          "date": "12/3/2025",
+          "time": "5:16:59 PM",
+          "month": "December",
+          "amount": 30620
+        },
+        {
+          "date": "12/3/2025",
+          "time": "5:17:08 PM",
+          "month": "December",
+          "amount": 31050
+        },
+        {
+          "date": "12/3/2025",
+          "time": "5:27:41 PM",
+          "month": "December",
+          "amount": 26550
+        },
+        {
+          "date": "12/3/2025",
+          "time": "5:28:18 PM",
+          "month": "December",
+          "amount": 31050
+        },
+        {
+          "date": "12/3/2025",
+          "time": "5:29:37 PM",
+          "month": "December",
+          "amount": 31500
+        },
+        {
+          "date": "12/3/2025",
+          "time": "5:32:50 PM",
+          "month": "December",
+          "amount": 31050
+        },
+        {
+          "date": "12/3/2025",
+          "time": "7:34:54 PM",
+          "month": "December",
+          "amount": 2500
+        },
+        {
+          "date": "12/3/2025",
+          "time": "7:37:12 PM",
+          "month": "December",
+          "amount": 2500
+        }
+      ]
     },
     {
       "id": "1764671381814",
@@ -90,36 +191,152 @@
       "incentives": "2000",
       "bonus": "300",
       "deductions": "1500",
-      "netSalary": 51178,
+      "netSalary": 18000,
       "phone": "989347282",
       "address": "vijayawada",
       "nationality": "Indian",
-      "gender": "Female"
-    },
-    {
-      "id": "ddee39d5-43d1-4ebe-b106-08536fa69cc3",
-      "firstname": "Harathi",
-      "lastname": "G",
-      "email": "harathi@gmail.com",
-      "phone": "567586546786",
       "gender": "Female",
-      "age": "21",
-      "address": "Ongole",
-      "nationality": "Indian",
-      "department": "IT",
+      "age": "22",
       "salaryDetails": {
-        "basicSalary": 42000,
+        "basicSalary": 45000,
         "incentives": 2000,
         "bonus": 1000,
         "deductions": 500,
-        "netSalary": 44500
+        "netSalary": 47500
       },
-      "basic": "80000",
-      "hra": "399",
+      "salaryHistory": [
+        {
+          "date": "12/3/2025",
+          "time": "11:38:58 AM",
+          "month": "December",
+          "amount": 18000
+        }
+      ]
+    },
+    {
+      "id": "1764688543493",
+      "firstname": "Harathi",
+      "lastname": "Gaddam",
+      "email": "90291204@ibl",
+      "password": "Harathi",
+      "department": "IT",
+      "salary": 0,
+      "attendanceRecords": [],
+      "phone": "9090909090",
+      "address": "Ongole",
+      "nationality": "indian",
+      "gender": "Female",
+      "age": "21",
+      "basic": "89000",
+      "hra": "350",
       "incentives": "2000",
-      "bonus": "500",
-      "deductions": "1500",
-      "netSalary": 81399
+      "bonus": "100000",
+      "deductions": "10",
+      "netSalary": 312683,
+      "salaryDetails": {
+        "basic": "120000",
+        "hra": "350",
+        "incentives": "12333",
+        "bonus": "200000",
+        "deductions": "20000",
+        "netSalary": 312683,
+        "updatedAt": "Wednesday 3 December, 2025 at 12:12:59 pm"
+      },
+      "salaryHistory": [
+        {
+          "date": "12/2/2025",
+          "time": "11:22:24 PM",
+          "month": "December",
+          "amount": 24683
+        },
+        {
+          "date": "12/3/2025",
+          "time": "12:12:59 PM",
+          "month": "December",
+          "amount": 312683
+        }
+      ]
+    },
+    {
+      "id": "1764741906115",
+      "firstname": "Soumya",
+      "lastname": "Ch",
+      "email": "soumya@gmail.com",
+      "password": "soumya",
+      "department": "Engineering",
+      "salary": 0,
+      "attendanceRecords": [],
+      "phone": "890756535",
+      "address": "vijayawada",
+      "nationality": "indian",
+      "gender": "Female",
+      "age": "21",
+      "salaryDetails": {
+        "basic": "150000",
+        "hra": "150",
+        "incentives": "3000",
+        "bonus": "2000",
+        "deductions": "150",
+        "netSalary": 155000,
+        "updatedAt": "Wednesday 3 December, 2025 at 11:37:27 am"
+      },
+      "salaryHistory": [
+        {
+          "date": "12/3/2025",
+          "time": "11:37:27 AM",
+          "month": "December",
+          "amount": 155000
+        }
+      ],
+      "netSalary": 155000
+    },
+    {
+      "id": "b20c1b54-4508-4f57-a34c-e5805883af6f",
+      "firstname": "mirza",
+      "lastname": "chotu",
+      "email": "mirzaaa@gmail.com",
+      "phone": "09052291204",
+      "gender": "Male",
+      "age": "11",
+      "address": "L.I.G.H-196,Housing Board Colony",
+      "nationality": "Indian",
+      "department": "Marketing",
+      "salaryDetails": {
+        "basicSalary": 37000,
+        "incentives": 2000,
+        "bonus": 1000,
+        "deductions": 500,
+        "netSalary": 39500
+      }
+    },
+    {
+      "id": "1764765983435",
+      "firstname": "Hari",
+      "lastname": "teja",
+      "email": "hari@gmail.com",
+      "password": "hari",
+      "department": "IT",
+      "role": "employee",
+      "salary": 0,
+      "attendanceRecords": [],
+      "salaryDetails": {
+        "basic": "200000",
+        "hra": "250",
+        "incentives": "250",
+        "bonus": "2000",
+        "deductions": "230",
+        "netSalary": 202270,
+        "updatedAt": "Wednesday 3 December, 2025 at 7:12:24 pm"
+      },
+      "salaryHistory": [
+        {
+          "date": "12/3/2025",
+          "time": "7:12:24 PM",
+          "month": "December",
+          "amount": 202270
+        }
+      ],
+      "netSalary": 202270
     }
   ]
 }

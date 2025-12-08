@@ -1,10 +1,11 @@
 import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate, Link } from "react-router-dom";
+import { toast } from "react-toastify";
 
 export default function AdminRegister() {
   const navigate = useNavigate();
-  const SECRET_KEY = "I_AM_ADMIN"; // << CHANGE THIS TO ANY STRONG SECRET KEY
+  const SECRET_KEY = "I_AM_ADMIN";
 
   const [form, setForm] = useState({
     firstname: "",
@@ -19,17 +20,17 @@ export default function AdminRegister() {
     e.preventDefault();
 
     if (form.password !== form.confirmPassword) {
-      alert("Passwords do not match!");
+      toast.error("Passwords do not match!");
       return;
     }
 
     if (form.secretKey !== SECRET_KEY) {
-      alert("Invalid Admin Secret Key! Access Denied.");
+      toast.error("Invalid Admin Secret Key! Access Denied.");
       return;
     }
 
+    // ❗ FIX: Do NOT send ID (backend auto-generates)
     const newAdmin = {
-      id: crypto.randomUUID(),
       firstname: form.firstname,
       lastname: form.lastname,
       email: form.email,
@@ -38,20 +39,29 @@ export default function AdminRegister() {
     };
 
     try {
-      await axios.post("http://localhost:3000/users", newAdmin);
-      alert("Admin registered successfully!");
-      navigate("/login"); // Admin will login through normal login page
+      await axios.post("http://localhost:8081/auth/admin/register", newAdmin);
+      toast.success("Admin registered successfully!");
+      navigate("/login");
     } catch (err) {
-      console.error(err);
-      alert("Failed to register admin");
+      console.error("Backend error →", err.response?.data || err.message);
+      toast.error("Failed to register admin");
     }
   };
 
   return (
-    <div className="flex justify-center items-center min-h-screen bg-gray-100">
+    <div
+      className="flex justify-center items-center min-h-screen min-w-[1700px] p-4"
+      style={{
+        backgroundImage:
+          "url('https://media.istockphoto.com/id/1495994665/photo/abstract-gray-empty-background.jpg?s=612x612&w=0&k=20&c=7bQIEzlvObArqCCKpl1ymjRvyDE-VX6tuOs-e0jPoDM=')",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+      }}
+    >
       <form
         onSubmit={handleSubmit}
-        className="bg-white p-8 shadow-lg rounded-lg w-full max-w-md"
+        className="bg-slate-200 bg-opacity-90 backdrop-blur-sm p-8 shadow-lg rounded-lg w-full max-w-md"
       >
         <h2 className="text-3xl font-bold mb-6 text-center text-red-700">
           Admin Registration

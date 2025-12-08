@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react"; 
+import React, { useEffect, useState } from "react";
 import axios from "axios";
 import Sidebar from "./Sidebar";
 
@@ -6,30 +6,34 @@ export default function Dashboard() {
   const [counts, setCounts] = useState({
     employees: 0,
     departments: 0,
-    salaries: 0, // will hold total monthly pay
+    salaries: 0, // total monthly pay
   });
 
   const [firstname, setFirstname] = useState("");  
-  const API = "http://localhost:3000";
+  const API = "http://localhost:8081";
 
   useEffect(() => {
     const name = localStorage.getItem("firstname");
     if (name) setFirstname(name);
 
     const loadCounts = async () => {
-      const emp = await axios.get(`${API}/employees`);
-      const dep = await axios.get(`${API}/departments`);
-      
-      // Sum all employee salaries
-      const totalSalary = emp.data.reduce((sum, e) => {
-        return sum + Number(e.salary || 0);
-      }, 0);
+      try {
+        const emp = await axios.get(`${API}/employees`);
+        const dep = await axios.get(`${API}/departments`);
+        
+        // Sum all employee net salaries
+        const totalSalary = emp.data.reduce((sum, e) => {
+          return sum + Number(e.salaryDetails?.netSalary || 0);
+        }, 0);
 
-      setCounts({
-        employees: emp.data.length,
-        departments: dep.data.length,
-        salaries: totalSalary, // total monthly pay
-      });
+        setCounts({
+          employees: emp.data.length,
+          departments: dep.data.length,
+          salaries: totalSalary,
+        });
+      } catch (err) {
+        console.error("Error loading counts:", err);
+      }
     };
 
     loadCounts();
@@ -49,15 +53,11 @@ export default function Dashboard() {
         ></div>
 
         <div className="relative z-10 p-5">
-          {/* Dynamic Welcome */}
           <h1 className="text-4xl font-bold mb-10 bg-white/70 inline-block px-4 py-2 rounded-lg">
             Welcome, {firstname || "User"} 👋
           </h1>
 
-          <br /> <br />
-
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-
             <div className="bg-white/80 backdrop-blur p-6 rounded-xl shadow text-center">
               <h2 className="text-xl">Total Employees</h2>
               <p className="text-3xl font-bold">{counts.employees}</p>
@@ -72,7 +72,6 @@ export default function Dashboard() {
               <h2 className="text-xl">Monthly Pay</h2>
               <p className="text-3xl font-bold">₹{counts.salaries}</p>
             </div>
-
           </div>
         </div>
       </div>

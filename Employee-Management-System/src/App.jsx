@@ -1,7 +1,7 @@
-// src/App.jsx
 import { Route, Routes } from "react-router-dom";
 import "./App.css";
-// Import components
+
+// Components
 import AddEmployee from "./components/AddEmployee";
 import Dashboard from "./components/Dashboard";
 import Departments from "./components/Departments";
@@ -16,15 +16,15 @@ import EmployeeDashboard from "./components/EmployeeDashboard";
 import EmployeeProfile from "./components/EmployeeProfile";
 import DepartmentDetails from "./components/DepartmentDetails";
 import DepartmentSalary from "./components/DepartmentSalary";
-import DepartmentAttendance from "./components/DepartmentAttendance";
 import AdminRegister from "./components/AdminRegister";
 import SelectRole from "./components/SelectRole";
 import SalaryForm from "./components/SalaryForm";
+import ViewSalary from "./components/ViewSalary";
+import EmployeeSalary from "./components/EmployeeSalary";
 
 // Toastify
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import EmployeeSalary from "./components/EmployeeSalary";
 
 function App() {
   return (
@@ -32,30 +32,29 @@ function App() {
       <Routes>
         {/* Public Routes */}
         <Route path="/" element={<SelectRole />} />
-
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} />
         <Route path="/employee-login" element={<Login />} />
         <Route path="/admin-register" element={<AdminRegister />} />
 
-        {/* Admin Protected Routes */}
+        {/* Admin Routes */}
         <Route
           path="/dashboard"
           element={<ProtectedRoute Component={Dashboard} role="admin" />}
         />
-        {/* // employee salary page
-        <Route path="/employee/salary" element={<EmployeeSalary />} />
-
-        // admin salary page remains same
-        <Route path="/salary" element={<ProtectedRoute Component={Salary} />} /> */}
-
         <Route
           path="/employees"
           element={<ProtectedRoute Component={ManageEmployees} role="admin" />}
         />
+        <Route
+          path="/salary"
+          element={<ProtectedRoute Component={Salary} role="admin" />}
+        />
 
-        <Route  
-        path="/salary/edit/:id" element={<SalaryForm />}
+        {/* 🔥 FIX: SalaryForm now also protected  */}
+        <Route
+          path="/salary/edit/:id"
+          element={<ProtectedRoute Component={SalaryForm} role="admin" />}
         />
 
         <Route
@@ -64,14 +63,8 @@ function App() {
         />
         <Route
           path="/departments/:id"
-          element={<ProtectedRoute Component={DepartmentDetails} />}
+          element={<ProtectedRoute Component={DepartmentDetails} role="admin" />}
         />
-
-        <Route
-          path="/salary"
-          element={<ProtectedRoute Component={Salary} role="admin" />}
-        />
-
         <Route
           path="/employee/:id"
           element={<ProtectedRoute Component={EmployeeDetails} role="admin" />}
@@ -81,39 +74,33 @@ function App() {
           element={<ProtectedRoute Component={DepartmentSalary} role="admin" />}
         />
         <Route
-          path="/department-attendance" element={<ProtectedRoute Component={DepartmentAttendance} role="admin" />}
-        />
-        <Route
           path="/add-employee"
           element={<ProtectedRoute Component={AddEmployee} role="admin" />}
         />
-
         <Route
           path="/add-employee/:id"
           element={<ProtectedRoute Component={AddEmployee} role="admin" />}
         />
-
         <Route
           path="/edit-employee/:id"
           element={<ProtectedRoute Component={EditEmployee} role="admin" />}
         />
 
-        {/* Employee Protected Routes */}
+        {/* Employee Routes */}
         <Route
           path="/employee/dashboard"
-          element={<ProtectedRoute Component={EmployeeDashboard} role="employee" />}
+          element={
+            <ProtectedRoute Component={EmployeeDashboard} role="employee" />
+          }
         />
         <Route path="/employee/salary" element={<EmployeeSalary />} />
-
-
         <Route
           path="/employee/profile"
           element={<ProtectedRoute Component={EmployeeProfile} role="employee" />}
         />
       </Routes>
 
-
-
+      {/* Toast Container */}
       <ToastContainer position="top-right" autoClose={3000} />
     </>
   );

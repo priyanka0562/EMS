@@ -2,6 +2,8 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate, useParams } from "react-router-dom";
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 // Salary Mapping
 const salaryByDept = {
@@ -19,11 +21,13 @@ const generateSalary = (dept) => {
   const basic = salaryByDept[dept] || salaryByDept.Other;
 
   return {
-    basicSalary: basic,
+    basic: basic,
+    hra: 2000,
     incentives: 2000,
     bonus: 1000,
     deductions: 500,
-    netSalary: basic + 2000 + 1000 - 500
+    netSalary: basic + 2000 + 2000 + 1000 - 500,
+    updatedAt: new Date().toISOString()
   };
 };
 
@@ -33,7 +37,7 @@ export default function EditEmployee() {
   const [form, setForm] = useState(null);
 
   useEffect(() => {
-    axios.get(`http://localhost:3000/employees/${id}`).then((res) => {
+    axios.get(`http://localhost:8081/employees/${id}`).then((res) => {
       setForm(res.data);
     });
   }, [id]);
@@ -53,27 +57,51 @@ export default function EditEmployee() {
 
     let updatedSalary = form.salaryDetails;
 
-    if (!updatedSalary || updatedSalary.basicSalary !== salaryByDept[form.department]) {
+    if (
+      !updatedSalary ||
+      updatedSalary.basicSalary !== salaryByDept[form.department]
+    ) {
       updatedSalary = generateSalary(form.department);
     }
 
     const updatedEmp = {
-      ...form,
-      salaryDetails: updatedSalary
-    };
+  ...form,
+  salaryDetails: {
+    id: form.salaryDetails?.id || null,
+    basic: updatedSalary.basic,
+    hra: updatedSalary.hra,
+    incentives: updatedSalary.incentives,
+    bonus: updatedSalary.bonus,
+    deductions: updatedSalary.deductions,
+    netSalary: updatedSalary.netSalary,
+    updatedAt: new Date().toISOString()
+  }
+};
+
 
     try {
-      await axios.put(`http://localhost:3000/employees/${id}`, updatedEmp);
-      alert("Employee updated successfully!");
-      navigate("/employees");
+      await axios.put(`http://localhost:8081/employees/${id}`, updatedEmp);
+      toast.success("Employee updated successfully!", { autoClose: 1500 });
+      setTimeout(() => navigate("/employees"), 1800);
     } catch (err) {
       console.error(err);
-      alert("Update failed");
+      toast.error("Update failed!");
     }
   };
 
   return (
-    <div className="p-10 bg-gray-100 min-h-screen flex justify-center">
+    <div
+      className="p-10 min-h-screen min-w-[1700px] flex justify-center"
+      style={{
+        backgroundImage:
+          "url('https://img.freepik.com/free-vector/office-interior-open-space-flat-design-vector-illustration-businessmen-talking-modern-meeting-room-conference-hall_126523-3102.jpg?semt=ais_hybrid&w=740&q=80')",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+      }}
+    >
+      <ToastContainer />
+
       <div className="bg-white p-10 rounded-xl shadow-xl w-[60%]">
 
         <h2 className="text-3xl font-bold mb-8 text-gray-800">Edit Employee</h2>
@@ -207,11 +235,24 @@ export default function EditEmployee() {
             </select>
           </div>
 
-          {/* SUBMIT */}
-          <div className="col-span-2 flex justify-center mt-6">
-            <button className="bg-blue-700 text-white px-6 py-2 rounded-lg hover:bg-blue-800">
+          {/* BUTTONS */}
+          <div className="col-span-2 flex justify-between mt-6">
+
+            <button
+              type="button"
+              onClick={() => navigate("/employees")}
+              className="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg"
+            >
+              ← Back
+            </button>
+
+            <button
+              type="submit"
+              className="bg-blue-700 text-white px-3 py-2 rounded-lg hover:bg-blue-800"
+            >
               Update Employee
             </button>
+
           </div>
 
         </form>
